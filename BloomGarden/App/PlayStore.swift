@@ -4,7 +4,7 @@ import AVFoundation
 import Combine
 
 enum Page: Equatable {
-    case home, lessons(Trail), game(Trail), reward(Trail), garden, profile, shop
+    case home, lessons(Trail), game(Trail), reward(Trail, Int), garden, profile, shop
 }
 
 @MainActor
@@ -84,9 +84,9 @@ final class PlayStore: ObservableObject {
     }
 
     func next(_ trail: Trail) {
-        guard !voice.reading, page == .game(trail) else { return }
+        guard !voice.reading, page == .game(trail), let round = book.round(trail) else { return }
         if book.advance(trail) {
-            page = .reward(trail)
+            page = .reward(trail, round.cards.count)
             voice.say("Look! You grew a \(trail.flower) for our garden!")
         } else if let round = book.round(trail) {
             voice.say(book.dragonSpeech(lessonPrompt(round, trail: trail)))
@@ -162,7 +162,7 @@ extension Page {
         case .shop: return "shop"
         case .lessons(let trail): return "lessons-" + trail.rawValue
         case .game(let trail): return trail.rawValue
-        case .reward(let trail): return "reward-" + trail.rawValue
+        case .reward(let trail, _): return "reward-" + trail.rawValue
         }
     }
 }

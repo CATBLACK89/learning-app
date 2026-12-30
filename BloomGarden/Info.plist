@@ -22,10 +22,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to open the grown-ups area.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Bloom listens after a tap so your child can answer a question aloud. Audio is not saved.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Bloom uses on-device English speech recognition to match a spoken answer to a choice. Tapping works without it.</string>
+	<string>Bloom uses on-device speech recognition to match a spoken answer to a choice. The app can be used without spoken answers.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

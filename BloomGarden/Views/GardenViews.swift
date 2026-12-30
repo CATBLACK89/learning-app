@@ -1,4 +1,5 @@
 import SwiftUI
+import LocalAuthentication
 
 private extension Trail {
     // Each collectible is a transparent PNG in the asset catalog.
@@ -23,6 +24,7 @@ struct FlowerReward: View {
     @EnvironmentObject private var voice: BloomVoice
     @Environment(\.accessibilityReduceMotion) private var lessMotion
     let trail: Trail
+    let starCount: Int
     @State private var bloomed = false
 
     var body: some View {
@@ -43,13 +45,14 @@ struct FlowerReward: View {
                             .scaleEffect(bloomed || lessMotion ? 1 : 0.15,anchor:.bottom)
                     }
                     HStack(spacing: 10) {
-                        ForEach(0..<5,id:\.self) { n in
+                        ForEach(0..<starCount,id:\.self) { n in
                             Image("RewardStar").resizable().scaledToFit().frame(width: 40, height: 40)
-                                .offset(y: CGFloat(abs(n-2))*5)
+                                .offset(y: abs(CGFloat(n) - CGFloat(starCount - 1) / 2) * 5)
                         }
                     }
                     .padding(.bottom, 8)
-                    .accessibilityElement(children:.ignore).accessibilityLabel("Five stars")
+                    .accessibilityElement(children:.ignore)
+                    .accessibilityLabel("\(starCount) \(starCount == 1 ? "star" : "stars")")
                     Text("A new \(trail.flower) for your garden.")
                         .font(.system(.title3,design:.rounded,weight:.bold)).multilineTextAlignment(.center)
                     ActionButton(text:"My garden",icon:"leaf.fill",action:store.garden)
@@ -171,11 +174,10 @@ struct GrownUps: View {
     @EnvironmentObject private var store: PlayStore
     @EnvironmentObject private var voice: BloomVoice
     @Environment(\.dismiss) private var dismiss
-    @State private var a = Int.random(in: 12...18)
-    @State private var b = Int.random(in: 3...8)
-    @State private var entry = ""
+    @Environment(\.scenePhase) private var scenePhase
     @State private var unlocked = false
-    @State private var retry = false
+    @State private var authentication: LAContext?
+    @State private var authenticationMessage = ""
     @State private var showReset = false
 
     var body: some View {
@@ -187,11 +189,19 @@ struct GrownUps: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.disabled(voice.requesting)
+                    Button("Done") { dismiss() }.disabled(voice.requesting || authentication != nil)
                 }
             }
         }
-        .interactiveDismissDisabled(voice.requesting)
+        .interactiveDismissDisabled(voice.requesting || authentication != nil)
+        .onDisappear { cancelAuthentication() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                unlocked = false
+                showReset = false
+                cancelAuthentication()
+            }
+        }
         .tint(.lagoon)
     }
 
@@ -201,24 +211,50 @@ struct GrownUps: View {
                 Image(systemName: "lock.shield.fill").font(.system(size: 48))
                     .foregroundStyle(Color.lagoon)
                 Text("Ask a grown-up").font(.title.bold())
-                Text("Solve this to open the voice controls and learning progress.")
+                Text("Use Touch ID, Face ID, or the device passcode to open the voice controls and learning progress.")
                     .multilineTextAlignment(.center)
-                Text("\(a) × \(b) = ?").font(.system(size: 38,weight:.heavy,design:.rounded))
-                TextField("Answer",text:$entry)
-                    .keyboardType(.numberPad).font(.title2.bold())
-                    .textFieldStyle(.roundedBorder)
-                    .multilineTextAlignment(.center).frame(maxWidth: 170)
-                    .onChange(of:entry) { _, text in
-                        let digits = String(text.filter(\.isNumber).prefix(3))
-                        if digits != text { entry = digits }
-                    }
-                if retry { Text("Try that calculation once more.").foregroundStyle(.secondary) }
-                ActionButton(text:"Continue",icon:"lock.open.fill") {
-                    if Int(entry) == a*b { unlocked = true }
-                    else { retry = true; entry = "" }
+                if !authenticationMessage.isEmpty {
+                    Text(authenticationMessage).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
+                if authentication != nil { ProgressView("Checking…") }
+                ActionButton(text:"Unlock",icon:"lock.open.fill",action:authenticate)
+                    .disabled(authentication != nil)
             }.padding(26).frame(maxWidth:480).frame(maxWidth:.infinity)
         }
+    }
+
+    private func authenticate() {
+        guard authentication == nil else { return }
+        let context = LAContext()
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            authenticationMessage = "Device authentication isn’t available. Check that a device passcode is set and try again."
+            return
+        }
+        authenticationMessage = ""
+        authentication = context
+        Task { @MainActor in
+            defer {
+                if authentication === context { authentication = nil }
+            }
+            do {
+                let verified = try await context.evaluatePolicy(
+                    .deviceOwnerAuthentication,
+                    localizedReason: "Open the grown-ups area of Bloom’s Garden."
+                )
+                guard authentication === context else { return }
+                if verified { unlocked = true }
+                else { authenticationMessage = "Couldn’t verify. Please try again." }
+            } catch {
+                guard authentication === context else { return }
+                authenticationMessage = "Couldn’t verify. Please try again."
+            }
+        }
+    }
+
+    private func cancelAuthentication() {
+        authentication?.invalidate()
+        authentication = nil
     }
 
     private var settings: some View {
@@ -234,7 +270,7 @@ struct GrownUps: View {
             } header: {
                 Text("Bloom’s voice")
             } footer: {
-                Text("Spoken answers use on-device recognition in the lesson language when supported. Bloom listens only after a tap, for up to seven seconds. Audio and transcripts aren’t saved by the game. Children can always answer by tapping. Speech recognition may miss a child’s words and doesn’t assess pronunciation.")
+                Text("Spoken answers use on-device recognition in the lesson language when supported. Bloom listens only after a tap, for up to seven seconds. Audio and transcripts aren’t saved by the game. Children can tap answers in most activities and type answers in advanced language lessons. Speech recognition may miss a child’s words and doesn’t assess pronunciation.")
             }
             Section {
                 ForEach(Trail.allCases) { trail in
@@ -264,7 +300,7 @@ struct GrownUps: View {
             } header: {
                 Text("Learning progress")
             } footer: {
-                Text("Each flower represents a five-question round. Questions that needed hints can return in a later round. Conversation choices are all valid. Progress is saved locally on this device.")
+                Text("Each flower represents a completed lesson or practice round. Some rounds have fewer than five questions. Questions that needed hints can return in a later round. Conversation choices are all valid. Progress is saved locally on this device.")
             }
             Section {
                 Button("Erase learning progress",role: .destructive) { showReset = true }

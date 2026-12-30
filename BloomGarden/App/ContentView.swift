@@ -23,7 +23,7 @@ struct ContentView: View {
                     } else {
                         WelcomeView()
                     }
-                case .reward(let trail): FlowerReward(trail: trail)
+                case .reward(let trail, let starCount): FlowerReward(trail: trail, starCount: starCount)
                 case .garden: FlowerGarden()
                 }
             }

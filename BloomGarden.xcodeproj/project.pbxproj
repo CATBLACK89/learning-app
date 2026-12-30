@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000C8 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* Artwork.swift */; };
+		0000000000000000000000D1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* ContentView.swift */; };
+		0000000000000000000000C9 /* BloomGardenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* BloomGardenApp.swift */; };
+		0000000000000000000000CA /* BloomVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* BloomVoice.swift */; };
+		0000000000000000000000CB /* GardenGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000067 /* GardenGame.swift */; };
+		0000000000000000000000CC /* GardenViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* GardenViews.swift */; };
+		0000000000000000000000CD /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000069 /* LessonView.swift */; };
+		0000000000000000000000CE /* Lessons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* Lessons.swift */; };
+		0000000000000000000000CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006B /* Assets.xcassets */; };
+		0000000000000000000000D0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* PrivacyInfo.xcprivacy */; };
+		000000000000000000000120 /* BeginnerWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000110 /* BeginnerWords.swift */; };
+		000000000000000000000121 /* MediumWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000111 /* MediumWords.swift */; };
+		000000000000000000000122 /* AdvancedWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000112 /* AdvancedWords.swift */; };
+		000000000000000000000150 /* PlayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000140 /* PlayStore.swift */; };
+		000000000000000000000151 /* SoundButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000141 /* SoundButton.swift */; };
+		000000000000000000000152 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000142 /* WelcomeView.swift */; };
+		000000000000000000000153 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000143 /* TopicMenu.swift */; };
+		000000000000000000000154 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000144 /* ProfileView.swift */; };
+		000000000000000000000155 /* RewardShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000145 /* RewardShopView.swift */; };
+		000000000000000000000156 /* RewardIntegrity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000146 /* RewardIntegrity.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000008 /* BloomGarden.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomGarden.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000064 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		00000000000000000000006E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		000000000000000000000065 /* BloomGardenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomGardenApp.swift; sourceTree = "<group>"; };
+		000000000000000000000066 /* BloomVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomVoice.swift; sourceTree = "<group>"; };
+		000000000000000000000067 /* GardenGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenGame.swift; sourceTree = "<group>"; };
+		000000000000000000000068 /* GardenViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenViews.swift; sourceTree = "<group>"; };
+		000000000000000000000069 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
+		00000000000000000000006A /* Lessons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lessons.swift; sourceTree = "<group>"; };
+		00000000000000000000006B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000006C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		00000000000000000000006D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		000000000000000000000110 /* BeginnerWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeginnerWords.swift; sourceTree = "<group>"; };
+		000000000000000000000111 /* MediumWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediumWords.swift; sourceTree = "<group>"; };
+		000000000000000000000112 /* AdvancedWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedWords.swift; sourceTree = "<group>"; };
+		000000000000000000000140 /* PlayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayStore.swift; sourceTree = "<group>"; };
+		000000000000000000000141 /* SoundButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundButton.swift; sourceTree = "<group>"; };
+		000000000000000000000142 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		000000000000000000000143 /* TopicMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicMenu.swift; sourceTree = "<group>"; };
+		000000000000000000000144 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		000000000000000000000145 /* RewardShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardShopView.swift; sourceTree = "<group>"; };
+		000000000000000000000146 /* RewardIntegrity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardIntegrity.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* BloomGarden */,
+				000000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* BloomGarden */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000100 /* App */,
+				000000000000000000000101 /* Learning */,
+				000000000000000000000102 /* Voice */,
+				000000000000000000000103 /* Views */,
+				00000000000000000000006B /* Assets.xcassets */,
+				00000000000000000000006C /* PrivacyInfo.xcprivacy */,
+				00000000000000000000006D /* Info.plist */,
+			);
+			path = BloomGarden;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000008 /* BloomGarden.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000104 /* Levels */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000130 /* Beginner */,
+				000000000000000000000131 /* Medium */,
+				000000000000000000000132 /* Advanced */,
+			);
+			path = Levels;
+			sourceTree = "<group>";
+		};
+		000000000000000000000130 /* Beginner */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000110 /* BeginnerWords.swift */,
+			);
+			path = Beginner;
+			sourceTree = "<group>";
+		};
+		000000000000000000000131 /* Medium */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000111 /* MediumWords.swift */,
+			);
+			path = Medium;
+			sourceTree = "<group>";
+		};
+		000000000000000000000132 /* Advanced */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000112 /* AdvancedWords.swift */,
+			);
+			path = Advanced;
+			sourceTree = "<group>";
+		};
+		000000000000000000000100 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000065 /* BloomGardenApp.swift */,
+				00000000000000000000006E /* ContentView.swift */,
+				000000000000000000000140 /* PlayStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		000000000000000000000101 /* Learning */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000067 /* GardenGame.swift */,
+				00000000000000000000006A /* Lessons.swift */,
+				000000000000000000000146 /* RewardIntegrity.swift */,
+				000000000000000000000104 /* Levels */,
+			);
+			path = Learning;
+			sourceTree = "<group>";
+		};
+		000000000000000000000102 /* Voice */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000066 /* BloomVoice.swift */,
+			);
+			path = Voice;
+			sourceTree = "<group>";
+		};
+		000000000000000000000103 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* Artwork.swift */,
+				000000000000000000000068 /* GardenViews.swift */,
+				000000000000000000000069 /* LessonView.swift */,
+				000000000000000000000145 /* RewardShopView.swift */,
+				000000000000000000000144 /* ProfileView.swift */,
+				000000000000000000000143 /* TopicMenu.swift */,
+				000000000000000000000142 /* WelcomeView.swift */,
+				000000000000000000000141 /* SoundButton.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* BloomGarden */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000004 /* Build configuration list for PBXNativeTarget "BloomGarden" */;
+			buildPhases = (
+				000000000000000000000009 /* Sources */,
+				00000000000000000000000A /* Frameworks */,
+				00000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BloomGarden;
+			productName = BloomGarden;
+			productReference = 000000000000000000000008 /* BloomGarden.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					000000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000003 /* Build configuration list for PBXProject "BloomGarden" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000005;
+			productRefGroup = 000000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* BloomGarden */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000CF /* Assets.xcassets in Resources */,
+				0000000000000000000000D0 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000120 /* BeginnerWords.swift in Sources */,
+				000000000000000000000121 /* MediumWords.swift in Sources */,
+				000000000000000000000122 /* AdvancedWords.swift in Sources */,
+				0000000000000000000000C8 /* Artwork.swift in Sources */,
+				0000000000000000000000D1 /* ContentView.swift in Sources */,
+				000000000000000000000156 /* RewardIntegrity.swift in Sources */,
+				000000000000000000000155 /* RewardShopView.swift in Sources */,
+				000000000000000000000154 /* ProfileView.swift in Sources */,
+				000000000000000000000153 /* TopicMenu.swift in Sources */,
+				000000000000000000000152 /* WelcomeView.swift in Sources */,
+				000000000000000000000151 /* SoundButton.swift in Sources */,
+				000000000000000000000150 /* PlayStore.swift in Sources */,
+				0000000000000000000000C9 /* BloomGardenApp.swift in Sources */,
+				0000000000000000000000CA /* BloomVoice.swift in Sources */,
+				0000000000000000000000CB /* GardenGame.swift in Sources */,
+				0000000000000000000000CC /* GardenViews.swift in Sources */,
+				0000000000000000000000CD /* LessonView.swift in Sources */,
+				0000000000000000000000CE /* Lessons.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		00000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SAKFXCZFJ4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BloomGarden/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lu.bloomgarden.learning;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SAKFXCZFJ4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BloomGarden/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lu.bloomgarden.learning;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000003 /* Build configuration list for PBXProject "BloomGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000C /* Debug */,
+				00000000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000004 /* Build configuration list for PBXNativeTarget "BloomGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000E /* Debug */,
+				00000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
